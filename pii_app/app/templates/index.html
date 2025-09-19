@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PII Sentinel - Government PII Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>PII Sentinel</h1>
+            <p>Government-Issued PII Detection and Handling System</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tablink active" onclick="openTab('text-tab')">Text Input</button>
+            <button class="tablink" onclick="openTab('file-tab')">File Upload</button>
+        </div>
+        
+        <div id="text-tab" class="tabcontent active">
+            <h2>Check Text for PII</h2>
+            <textarea id="text-input" placeholder="Paste text here to check for PII..."></textarea>
+            <button onclick="processText()">Check for PII</button>
+        </div>
+        
+        <div id="file-tab" class="tabcontent">
+            <h2>Upload File for PII Detection</h2>
+            <div class="upload-area" id="upload-area">
+                <p>Drag & drop files here or</p>
+                <input type="file" id="file-input" onchange="handleFileSelect()">
+                <label for="file-input">Choose file</label>
+                <p class="supported-formats">Supported formats: PDF, DOCX, TXT, JPG, PNG</p>
+            </div>
+            <div id="file-info" class="hidden"></div>
+            <button id="process-file-btn" class="hidden" onclick="processFile()">Process File</button>
+        </div>
+        
+        <div id="results" class="hidden">
+            <h2>Detection Results</h2>
+            <div id="alert-banner" class="alert hidden">
+                <span id="alert-message"></span>
+            </div>
+            <div id="results-content"></div>
+            <div id="remediation-options" class="hidden">
+                <h3>Remediation Options</h3>
+                <button onclick="redactFile()">Download Redacted Version</button>
+                <button class="danger" onclick="deleteFile()">Delete File</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>PII Sentinel - Protecting sensitive information</p>
+        </footer>
+    </div>
+    
+    <script src="/static/js/script.js"></script>
+</body>
+</html>
